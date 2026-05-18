@@ -6,10 +6,10 @@ import (
 	"github.com/rahul810050/go-book-store/pkg/controllers"
 )
 
-var RegisterBookStoreRoutes = func(router *chi.Mux){
-	router.Post("/book/", controllers.CreateBook)
-	router.Get("/book/", controllers.GetBook)
-	router.Get("/book/{bookId}", controllers.GetBookById)
-	router.Put("/book/{bookId}", controllers.UpdateBook)
-	router.Delete("/book/{bookId}", controllers.DeleteBook)
+var RegisterBookStoreRoutes = func(router *chi.Mux, bookController *controllers.BookController){
+	router.Post("/book/", bookController.CreateBook)
+	router.Get("/book/", bookController.GetBook)
+	router.Get("/book/{bookId}", bookController.GetBookById)
+	router.Put("/book/{bookId}", bookController.UpdateBook)
+	router.Delete("/book/{bookId}", bookController.DeleteBook)
 }
